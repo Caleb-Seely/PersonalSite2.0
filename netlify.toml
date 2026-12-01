@@ -1,0 +1,5 @@
+# v2 archive: keep it out of search results; calebseely.com is the live site.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

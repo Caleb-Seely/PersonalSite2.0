@@ -32,6 +32,8 @@
 <script src="scripts.js"></script>
 <script src="https://kit.fontawesome.com/76a9d7a075.js" crossorigin="anonymous"></script>
 
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://calebseely.com/">
 </head>
 
 <body onload="javascript:getRandSong()">
@@ -504,22 +506,8 @@
       var songName = document.getElementById("song-data-input").value
       console.log('Song Name: ' + songName)
 
-      const options = {
-            method: 'GET',
-            url: 'https://qa041i9qh3.execute-api.us-east-1.amazonaws.com/test/transactions',
-            params: {song: songName}
-         };
-
-         axios.request(options).then(function (response) {
-            console.log(response.data);
-            var song = response.data['song']
-            var artist = response.data['artist']
-            const songConfirmation = 
-            document.getElementById("song-submission").innerHTML = "Much appreciated, I Look forward to listening to it!" + "<br> <b>" + song + "</b>" + " by " + "<b>" + artist + "</b>" + " has been added!"
-
-         }).catch(function (error) {
-            console.error(error);
-         });
+      // v2 archive: the add-to-playlist Lambda is retired.
+      document.getElementById("song-submission").innerHTML = "Suggestions are closed. This is an archived version of the site."
    }
 </script>
 
@@ -537,18 +525,7 @@
    var artist_uri = 'undefined'
    var deviceStatus = 200
 
-   axios.request(options).then(function (response){
-      so = response.data['song']
-      arti = response.data['artist']
-      device = response.data['device']
-      song_uri = response.data['song_uri']
-      artist_uri = response.data['artist_uri']
-      deviceStatus =  response.status
-      updateCurrentlyPlaying()
-
-   }).catch(function (error) {
-      console.error(error);
-   });
+   // v2 archive: the currently-playing Lambda is retired, so nothing is fetched.
 
    function updateCurrentlyPlaying(){
       if (deviceStatus === 204) {
@@ -637,6 +614,14 @@ function closeImg(){
 
 </script>
 
+
+<!-- v2 archive banner -->
+<div style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;max-width:calc(100% - 32px)">
+  <div style="display:flex;align-items:center;gap:12px;padding:8px 16px;border-radius:9999px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.75);color:#d4d4d8;font:14px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 10px 15px -3px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)">
+    <span style="white-space:nowrap">Archived <b style="color:#10B981">v2</b> &middot; Dec 2020 &ndash; Feb 2025</span>
+    <a href="https://calebseely.com" style="white-space:nowrap;color:#8DB7F5;font-weight:500;text-decoration:none">Current site &rarr;</a>
+  </div>
+</div>
 </body>
 </html>
 

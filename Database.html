@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
   <link rel="stylesheet" href="style.css">
   <title>My Thoughts</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://calebseely.com/">
 </head>
 <body class="bg-secondary " >
   <!-- NAVBAR -->
@@ -150,5 +152,13 @@
       document.getElementById("title").innerHTML="Posted: " + days;
       console.log(days);
   </script>
+
+<!-- v2 archive banner -->
+<div style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;max-width:calc(100% - 32px)">
+  <div style="display:flex;align-items:center;gap:12px;padding:8px 16px;border-radius:9999px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.75);color:#d4d4d8;font:14px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 10px 15px -3px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)">
+    <span style="white-space:nowrap">Archived <b style="color:#10B981">v2</b> &middot; Dec 2020 &ndash; Feb 2025</span>
+    <a href="https://calebseely.com" style="white-space:nowrap;color:#8DB7F5;font-weight:500;text-decoration:none">Current site &rarr;</a>
+  </div>
+</div>
 </body>
 </html>
